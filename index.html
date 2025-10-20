@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIASEC 職業性向測驗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Page -->
+        <section id="welcome-page" class="page active">
+            <div class="welcome-content">
+                <h1 class="main-title">RIASEC 職業性向測驗</h1>
+                <h2 class="subtitle">探索你的職業興趣方向</h2>
+                
+                <div class="intro-text">
+                    <p>此測驗將幫助你了解自己的職業興趣和性格特質，為你的學科選擇和未來職業規劃提供參考。測驗基於Holland職業興趣理論，將你的興趣分為六個類型。</p>
+                </div>
+                
+                <div class="instructions-card">
+                    <h3>測驗說明</h3>
+                    <ul class="instructions-list">
+                        <li><strong>測驗時間：</strong>10-15 分鐘</li>
+                        <li><strong>題目數量：</strong>30 題</li>
+                        <li><strong>回答方式：</strong>請根據你的真實興趣作答，不要考慮薪金或社會地位</li>
+                        <li><strong>評分準則：</strong>1=非常不同意，2=不同意，3=一般，4=同意，5=非常同意</li>
+                    </ul>
+                </div>
+                
+                <button id="start-test-btn" class="btn btn--primary btn--lg">開始測驗</button>
+            </div>
+        </section>
+        
+        <!-- Test Page -->
+        <section id="test-page" class="page">
+            <div class="test-header">
+                <div class="progress-info">
+                    <span id="question-counter">題目 1/30</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-card">
+                    <h3 id="question-text" class="question-text">載入中...</h3>
+                    
+                    <div class="answer-options">
+                        <label class="answer-option">
+                            <input type="radio" name="answer" value="1">
+                            <span class="option-text">1 - 非常不同意</span>
+                        </label>
+                        <label class="answer-option">
+                            <input type="radio" name="answer" value="2">
+                            <span class="option-text">2 - 不同意</span>
+                        </label>
+                        <label class="answer-option">
+                            <input type="radio" name="answer" value="3">
+                            <span class="option-text">3 - 一般</span>
+                        </label>
+                        <label class="answer-option">
+                            <input type="radio" name="answer" value="4">
+                            <span class="option-text">4 - 同意</span>
+                        </label>
+                        <label class="answer-option">
+                            <input type="radio" name="answer" value="5">
+                            <span class="option-text">5 - 非常同意</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="test-navigation">
+                <button id="prev-btn" class="btn btn--outline" disabled>上一題</button>
+                <button id="next-btn" class="btn btn--primary" disabled>下一題</button>
+            </div>
+        </section>
+        
+        <!-- Results Page -->
+        <section id="results-page" class="page">
+            <div class="results-content">
+                <h2 class="results-title">你的測驗結果</h2>
+                
+                <div class="scores-summary">
+                    <h3>各類型得分</h3>
+                    <div id="scores-list" class="scores-list">
+                        <!-- Scores will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="results-chart" width="400" height="200"></canvas>
+                </div>
+                
+                <div id="main-types" class="main-types">
+                    <!-- Main types will be populated by JavaScript -->
+                </div>
+                
+                <div id="detailed-results" class="detailed-results">
+                    <!-- Detailed descriptions will be populated by JavaScript -->
+                </div>
+                
+                <div class="results-actions">
+                    <button id="restart-btn" class="btn btn--primary btn--lg">重新測驗</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
